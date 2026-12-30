@@ -59,27 +59,16 @@ interface RemoteConfig {
     trackFormInteractions: boolean;
 }
 
-function createVisitorId(): string {
+/**
+ * Earlier versions kept a visitor ID in localStorage. Storing an identifier on the visitor's device needs consent in
+ * the EU (Art. 5(3) ePrivacy Directive, § 25 TDDDG), so the SDK no longer does that and only clears what an earlier
+ * version left behind. Visitors are told apart on the server instead, from a hash of IP and user agent.
+ */
+function removeLegacyVisitorId(): void {
     try {
-        if (crypto?.randomUUID) {
-            return crypto.randomUUID();
-        }
+        localStorage.removeItem("trackspire-visitor-id");
     } catch (e) {
-        // crypto may be unavailable in older browsers
-    }
-    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-}
-
-function getOrCreateVisitorId(): string {
-    const key = "trackspire-visitor-id";
-    try {
-        const stored = localStorage.getItem(key);
-        if (stored) return stored;
-        const id = createVisitorId();
-        localStorage.setItem(key, id);
-        return id;
-    } catch (e) {
-        return createVisitorId();
+        // localStorage not available
     }
 }
 
@@ -161,6 +150,8 @@ export async function initializeConfig(options: TrackspireConfig): Promise<boole
         return false;
     }
 
+    removeLegacyVisitorId();
+
     const remoteConfig = await fetchRemoteConfig(finalAnalyticsHost, siteId);
     const finalRemoteConfig = remoteConfig || remoteDefaults;
 
@@ -175,7 +166,6 @@ export async function initializeConfig(options: TrackspireConfig): Promise<boole
         // Required
         analyticsHost: finalAnalyticsHost,
         siteId: siteId,
-        visitorId: getOrCreateVisitorId(),
 
         // Local settings (user can override)
         debounceDuration: Math.max(0, options.debounceDuration ?? localDefaults.debounceDuration),

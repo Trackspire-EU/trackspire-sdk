@@ -14,7 +14,6 @@ export interface TrackspireConfig {
 export interface InternalTrackspireConfig {
     analyticsHost: string;
     siteId: string;
-    visitorId: string;
 
     debounceDuration: number;
     skipPatterns: string[];
@@ -95,7 +94,6 @@ export interface WebVitalsData {
 
 export interface BasePayload {
     siteId: string;
-    visitorId: string;
     hostname: string;
     pathname: string;
     querystring: string;
