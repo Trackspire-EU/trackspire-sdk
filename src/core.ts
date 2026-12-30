@@ -99,7 +99,6 @@ export function track(
 
         const payload: TrackPayload = {
             siteId: currentConfig.siteId,
-            visitorId: currentConfig.visitorId,
             hostname: url.hostname,
             pathname: pathForTracking,
             querystring: searchForTracking,
@@ -168,7 +167,6 @@ async function sendIdentifyEvent(userId: string, isNewIdentify: boolean = true):
             },
             body: JSON.stringify({
                 siteId: currentConfig.siteId,
-                visitorId: currentConfig.visitorId,
                 userId: userId,
                 isNewIdentified: isNewIdentify,
             }),
