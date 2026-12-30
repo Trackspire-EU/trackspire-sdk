@@ -124,28 +124,17 @@ export function track(
     }
 }
 
+/**
+ * Sent with `fetch` and `keepalive`, like the tracking script. `sendBeacon` cannot send `application/json` to another
+ * origin: Chrome throws on a Blob of that type, which lost the event.
+ */
 function sendTrackingData(payload: TrackPayload): void {
-    const data = JSON.stringify(payload);
-    const endpoint = `${currentConfig.analyticsHost}/track`;
-
-    if (navigator.sendBeacon) {
-        const sent = navigator.sendBeacon(endpoint, new Blob([data], { type: "application/json" }));
-        if (!sent) {
-            logError("sendBeacon failed, falling back to fetch.");
-            sendWithFetch(endpoint, data);
-        }
-    } else {
-        sendWithFetch(endpoint, data);
-    }
-}
-
-function sendWithFetch(endpoint: string, data: string): void {
-    fetch(endpoint, {
+    fetch(`${currentConfig.analyticsHost}/track`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
-        body: data,
+        body: JSON.stringify(payload),
         mode: "cors",
         keepalive: true,
     }).catch(error => {
