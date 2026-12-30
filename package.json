@@ -1,6 +1,6 @@
 {
   "name": "@trackspire/sdk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Trackspire Web SDK",
   "author": "Trackspire",
   "license": "MIT",
@@ -15,6 +15,14 @@
   "files": [
     "dist"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Trackspire-EU/trackspire-sdk.git"
+  },
+  "homepage": "https://github.com/Trackspire-EU/trackspire-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/Trackspire-EU/trackspire-sdk/issues"
+  },
   "private": false,
   "publishConfig": {
     "access": "public"
